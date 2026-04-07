@@ -10,7 +10,7 @@ app.use(cors())
 app.use(express.json())
 
 // Serve frontend folder statically
-app.use(express.static(path.join(__dirname, "../frontend")))
+app.use(express.static(path.join(__dirname, "../")))
 
 // MongoDB connection
 mongoose.connect("mongodb://127.0.0.1:27017/aigenerator")
@@ -21,7 +21,7 @@ const Prompt = require("./models/Prompt")
 
 // Serve index.html on root
 app.get("/", (req, res) => {
-  res.sendFile(path.join(__dirname, "../frontend", "index.html"))
+  res.sendFile(path.join(__dirname,  "../index.html"))
 })
 
 // Generate image route
